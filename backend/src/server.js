@@ -18,7 +18,8 @@ const REQUIRE_HTTPS_ADMIN = (process.env.REQUIRE_HTTPS_ADMIN || "false").toLower
 const ADMIN_MAX_LOGIN_ATTEMPTS = Number(process.env.ADMIN_MAX_LOGIN_ATTEMPTS || 5);
 const ADMIN_LOCK_MINUTES = Number(process.env.ADMIN_LOCK_MINUTES || 15);
 const FRONTEND_PUBLIC_DIR = path.join(__dirname, "..", "..", "frontend", "public");
-
+const FRONTEND_ADMIN_DIR = path.join(__dirname, "..", "..", "frontend", "admin");
+const FRONTEND_SUPERADMIN_DIR = path.join(__dirname, "..", "..", "frontend", "superadmin");
 app.use(cors());
 app.use(express.json());
 app.use(express.static(FRONTEND_PUBLIC_DIR));
@@ -1119,11 +1120,11 @@ app.get("/", (_req, res) => {
 });
 
 app.get("/admin", (_req, res) => {
-  res.sendFile(path.join(FRONTEND_PUBLIC_DIR, "admin.html"));
+  res.sendFile(path.join(FRONTEND_ADMIN_DIR, "index.html"));
 });
 
 app.get("/superadmin", (_req, res) => {
-  res.sendFile(path.join(FRONTEND_PUBLIC_DIR, "superadmin.html"));
+  res.sendFile(path.join(FRONTEND_SUPERADMIN_DIR, "index.html"));
 });
 
 app.get("/plotconnect.html", (_req, res) => {
@@ -1131,11 +1132,11 @@ app.get("/plotconnect.html", (_req, res) => {
 });
 
 app.get("/TSTPLOTCONNECTadmin.html", (_req, res) => {
-  return res.sendFile(path.join(FRONTEND_PUBLIC_DIR, "admin.html"));
+  return res.sendFile(path.join(FRONTEND_ADMIN_DIR, "index.html"));
 });
 
 app.get("/TSTPLOTCONNECTsuperadmin.html", (_req, res) => {
-  return res.sendFile(path.join(FRONTEND_PUBLIC_DIR, "superadmin.html"));
+  return res.sendFile(path.join(FRONTEND_SUPERADMIN_DIR, "index.html"));
 });
 
 async function start() {
